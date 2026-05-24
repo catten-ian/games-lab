@@ -1,0 +1,1307 @@
+[
+    {
+        "timestamp": "2026-05-22 15:22:54",
+        "playerMove": "P",
+        "aiMove": "P",
+        "result": "tie",
+        "historyLength": 1,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:22:57",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 2,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:22:58",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 3,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:22:58",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 4,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:22:58",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 5,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:22:59",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 6,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:22:59",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 7,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:22:59",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 8,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:22:59",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 9,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:00",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 10,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:00",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 11,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:01",
+        "playerMove": "S",
+        "aiMove": "R",
+        "result": "lose",
+        "historyLength": 12,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:03",
+        "playerMove": "R",
+        "aiMove": "R",
+        "result": "tie",
+        "historyLength": 13,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:04",
+        "playerMove": "R",
+        "aiMove": "R",
+        "result": "tie",
+        "historyLength": 14,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:05",
+        "playerMove": "R",
+        "aiMove": "P",
+        "result": "lose",
+        "historyLength": 15,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:06",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 16,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:07",
+        "playerMove": "S",
+        "aiMove": "R",
+        "result": "lose",
+        "historyLength": 17,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:07",
+        "playerMove": "S",
+        "aiMove": "R",
+        "result": "lose",
+        "historyLength": 18,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:10",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 19,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:10",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 20,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:11",
+        "playerMove": "P",
+        "aiMove": "S",
+        "result": "lose",
+        "historyLength": 21,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:12",
+        "playerMove": "S",
+        "aiMove": "S",
+        "result": "tie",
+        "historyLength": 22,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:13",
+        "playerMove": "R",
+        "aiMove": "R",
+        "result": "tie",
+        "historyLength": 23,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:15",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 24,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:15",
+        "playerMove": "S",
+        "aiMove": "R",
+        "result": "lose",
+        "historyLength": 25,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:16",
+        "playerMove": "R",
+        "aiMove": "R",
+        "result": "tie",
+        "historyLength": 26,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:17",
+        "playerMove": "P",
+        "aiMove": "P",
+        "result": "tie",
+        "historyLength": 27,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:17",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 28,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:18",
+        "playerMove": "R",
+        "aiMove": "R",
+        "result": "tie",
+        "historyLength": 29,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:19",
+        "playerMove": "P",
+        "aiMove": "P",
+        "result": "tie",
+        "historyLength": 30,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:19",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 31,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:20",
+        "playerMove": "R",
+        "aiMove": "P",
+        "result": "lose",
+        "historyLength": 32,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:20",
+        "playerMove": "P",
+        "aiMove": "P",
+        "result": "tie",
+        "historyLength": 33,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:21",
+        "playerMove": "S",
+        "aiMove": "R",
+        "result": "lose",
+        "historyLength": 34,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:22",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 35,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:23",
+        "playerMove": "P",
+        "aiMove": "S",
+        "result": "lose",
+        "historyLength": 36,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:23",
+        "playerMove": "S",
+        "aiMove": "S",
+        "result": "tie",
+        "historyLength": 37,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:40",
+        "playerMove": "R",
+        "aiMove": "R",
+        "result": "tie",
+        "historyLength": 38,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:42",
+        "playerMove": "S",
+        "aiMove": "R",
+        "result": "lose",
+        "historyLength": 39,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:43",
+        "playerMove": "R",
+        "aiMove": "R",
+        "result": "tie",
+        "historyLength": 40,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:44",
+        "playerMove": "R",
+        "aiMove": "R",
+        "result": "tie",
+        "historyLength": 41,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:45",
+        "playerMove": "R",
+        "aiMove": "R",
+        "result": "tie",
+        "historyLength": 42,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:49",
+        "playerMove": "P",
+        "aiMove": "P",
+        "result": "tie",
+        "historyLength": 43,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:50",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 44,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:51",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 45,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:52",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 46,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:52",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 47,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:53",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 48,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:53",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 49,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:54",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 50,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:55",
+        "playerMove": "P",
+        "aiMove": "S",
+        "result": "lose",
+        "historyLength": 51,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:23:55",
+        "playerMove": "S",
+        "aiMove": "S",
+        "result": "tie",
+        "historyLength": 52,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:00",
+        "playerMove": "S",
+        "aiMove": "R",
+        "result": "lose",
+        "historyLength": 53,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:01",
+        "playerMove": "R",
+        "aiMove": "R",
+        "result": "tie",
+        "historyLength": 54,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:02",
+        "playerMove": "R",
+        "aiMove": "R",
+        "result": "tie",
+        "historyLength": 55,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:03",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 56,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:04",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 57,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:05",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 58,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:05",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 59,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:06",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 60,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:06",
+        "playerMove": "P",
+        "aiMove": "S",
+        "result": "lose",
+        "historyLength": 61,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:15",
+        "playerMove": "R",
+        "aiMove": "S",
+        "result": "win",
+        "historyLength": 62,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:24",
+        "playerMove": "S",
+        "aiMove": "S",
+        "result": "tie",
+        "historyLength": 63,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:31",
+        "playerMove": "S",
+        "aiMove": "R",
+        "result": "lose",
+        "historyLength": 64,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:33",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 65,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:39",
+        "playerMove": "P",
+        "aiMove": "S",
+        "result": "lose",
+        "historyLength": 66,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:44",
+        "playerMove": "S",
+        "aiMove": "S",
+        "result": "tie",
+        "historyLength": 67,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:46",
+        "playerMove": "S",
+        "aiMove": "R",
+        "result": "lose",
+        "historyLength": 68,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:48",
+        "playerMove": "R",
+        "aiMove": "R",
+        "result": "tie",
+        "historyLength": 69,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:51",
+        "playerMove": "R",
+        "aiMove": "P",
+        "result": "lose",
+        "historyLength": 70,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:53",
+        "playerMove": "P",
+        "aiMove": "P",
+        "result": "tie",
+        "historyLength": 71,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:54",
+        "playerMove": "R",
+        "aiMove": "R",
+        "result": "tie",
+        "historyLength": 72,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:57",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 73,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:24:59",
+        "playerMove": "R",
+        "aiMove": "R",
+        "result": "tie",
+        "historyLength": 74,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:25:00",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 75,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:25:01",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 76,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:25:02",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 77,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:25:03",
+        "playerMove": "P",
+        "aiMove": "S",
+        "result": "lose",
+        "historyLength": 78,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779434571921_wx9xc758h"
+    },
+    {
+        "timestamp": "2026-05-22 15:46:54",
+        "playerMove": "P",
+        "aiMove": "P",
+        "result": "tie",
+        "historyLength": 1,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:46:55",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 2,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:46:56",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 3,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:46:57",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 4,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:46:57",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 5,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:46:57",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 6,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:46:58",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 7,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:46:59",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 8,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:46:59",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 9,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:46:59",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 10,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:00",
+        "playerMove": "S",
+        "aiMove": "R",
+        "result": "lose",
+        "historyLength": 11,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:01",
+        "playerMove": "S",
+        "aiMove": "R",
+        "result": "lose",
+        "historyLength": 12,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:06",
+        "playerMove": "R",
+        "aiMove": "R",
+        "result": "tie",
+        "historyLength": 13,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:07",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 14,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:07",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 15,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:08",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 16,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:08",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 17,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:08",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 18,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:08",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 19,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:09",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 20,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:09",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 21,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:10",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 22,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:10",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 23,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:11",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 24,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:11",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 25,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:12",
+        "playerMove": "P",
+        "aiMove": "S",
+        "result": "lose",
+        "historyLength": 26,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:13",
+        "playerMove": "S",
+        "aiMove": "S",
+        "result": "tie",
+        "historyLength": 27,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:14",
+        "playerMove": "R",
+        "aiMove": "R",
+        "result": "tie",
+        "historyLength": 28,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:14",
+        "playerMove": "R",
+        "aiMove": "S",
+        "result": "win",
+        "historyLength": 29,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:15",
+        "playerMove": "R",
+        "aiMove": "P",
+        "result": "lose",
+        "historyLength": 30,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:16",
+        "playerMove": "R",
+        "aiMove": "P",
+        "result": "lose",
+        "historyLength": 31,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:16",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 32,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:17",
+        "playerMove": "S",
+        "aiMove": "R",
+        "result": "lose",
+        "historyLength": 33,
+        "currentAgent": "random",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:18",
+        "playerMove": "S",
+        "aiMove": "R",
+        "result": "lose",
+        "historyLength": 34,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:18",
+        "playerMove": "R",
+        "aiMove": "R",
+        "result": "tie",
+        "historyLength": 35,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:18",
+        "playerMove": "P",
+        "aiMove": "S",
+        "result": "lose",
+        "historyLength": 36,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:19",
+        "playerMove": "R",
+        "aiMove": "S",
+        "result": "win",
+        "historyLength": 37,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:19",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 38,
+        "currentAgent": "random",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:19",
+        "playerMove": "R",
+        "aiMove": "P",
+        "result": "lose",
+        "historyLength": 39,
+        "currentAgent": "random",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:20",
+        "playerMove": "P",
+        "aiMove": "P",
+        "result": "tie",
+        "historyLength": 40,
+        "currentAgent": "random",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:20",
+        "playerMove": "R",
+        "aiMove": "S",
+        "result": "win",
+        "historyLength": 41,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:20",
+        "playerMove": "S",
+        "aiMove": "S",
+        "result": "tie",
+        "historyLength": 42,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:21",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 43,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:22",
+        "playerMove": "P",
+        "aiMove": "P",
+        "result": "tie",
+        "historyLength": 44,
+        "currentAgent": "random",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:22",
+        "playerMove": "P",
+        "aiMove": "S",
+        "result": "lose",
+        "historyLength": 45,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:23",
+        "playerMove": "S",
+        "aiMove": "S",
+        "result": "tie",
+        "historyLength": 46,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:24",
+        "playerMove": "R",
+        "aiMove": "R",
+        "result": "tie",
+        "historyLength": 47,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:25",
+        "playerMove": "R",
+        "aiMove": "S",
+        "result": "win",
+        "historyLength": 48,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:26",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 49,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:27",
+        "playerMove": "S",
+        "aiMove": "R",
+        "result": "lose",
+        "historyLength": 50,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:27",
+        "playerMove": "R",
+        "aiMove": "R",
+        "result": "tie",
+        "historyLength": 51,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:28",
+        "playerMove": "P",
+        "aiMove": "S",
+        "result": "lose",
+        "historyLength": 52,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:29",
+        "playerMove": "R",
+        "aiMove": "S",
+        "result": "win",
+        "historyLength": 53,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:31",
+        "playerMove": "S",
+        "aiMove": "R",
+        "result": "lose",
+        "historyLength": 54,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:32",
+        "playerMove": "R",
+        "aiMove": "R",
+        "result": "tie",
+        "historyLength": 55,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:33",
+        "playerMove": "P",
+        "aiMove": "S",
+        "result": "lose",
+        "historyLength": 56,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 15:47:33",
+        "playerMove": "R",
+        "aiMove": "S",
+        "result": "win",
+        "historyLength": 57,
+        "currentAgent": "pattern",
+        "sessionId": "session_1779436012711_qk4p6asot"
+    },
+    {
+        "timestamp": "2026-05-22 16:04:00",
+        "playerMove": "P",
+        "aiMove": "P",
+        "result": "tie",
+        "historyLength": 1,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779437037963_807kx9d8t"
+    },
+    {
+        "timestamp": "2026-05-22 16:04:02",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 2,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779437037963_807kx9d8t"
+    },
+    {
+        "timestamp": "2026-05-22 16:04:03",
+        "playerMove": "R",
+        "aiMove": "P",
+        "result": "lose",
+        "historyLength": 3,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779437037963_807kx9d8t"
+    },
+    {
+        "timestamp": "2026-05-22 16:04:04",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 4,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779437037963_807kx9d8t"
+    },
+    {
+        "timestamp": "2026-05-22 16:04:05",
+        "playerMove": "S",
+        "aiMove": "P",
+        "result": "win",
+        "historyLength": 5,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779437037963_807kx9d8t"
+    },
+    {
+        "timestamp": "2026-05-22 16:04:06",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 6,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779437037963_807kx9d8t"
+    },
+    {
+        "timestamp": "2026-05-22 16:04:09",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 7,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779437037963_807kx9d8t"
+    },
+    {
+        "timestamp": "2026-05-22 16:04:10",
+        "playerMove": "P",
+        "aiMove": "R",
+        "result": "win",
+        "historyLength": 8,
+        "currentAgent": "frequency",
+        "sessionId": "session_1779437037963_807kx9d8t"
+    },
+    {
+        "timestamp": "2026-05-22 16:04:11",
+        "playerMove": "P",
+        "aiMove": "S",
+        "result": "lose",
+        "historyLength": 9,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779437037963_807kx9d8t"
+    },
+    {
+        "timestamp": "2026-05-22 16:04:12",
+        "playerMove": "S",
+        "aiMove": "S",
+        "result": "tie",
+        "historyLength": 10,
+        "currentAgent": "antiRepeat",
+        "sessionId": "session_1779437037963_807kx9d8t"
+    }
+]

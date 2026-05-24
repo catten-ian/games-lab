@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Finger Battle - Pixel Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pixel-green: #00ff41;
+      --pixel-red: #ff0055;
+      --pixel-blue: #00d4ff;
+      --pixel-yellow: #ffff00;
+      --pixel-purple: #b300ff;
+      --dark-bg: #0d0d0d;
+      --card-bg: #1a1a1a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      image-rendering: pixelated;
+    }
+
+    body {
+      font-family: 'VT323', monospace;
+      background: var(--dark-bg);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* CRT 扫描线 */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.3),
+          rgba(0, 0, 0, 0.3) 1px,
+          transparent 1px,
+          transparent 2px
+        );
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    /* 像素网格背景 */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+      background-size: 20px 20px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* 标题 */
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      animation: flicker 3s infinite;
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 1; }
+      92% { opacity: 1; }
+      93% { opacity: 0.8; }
+      94% { opacity: 1; }
+      96% { opacity: 0.9; }
+      97% { opacity: 1; }
+    }
+
+    h1 {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 2em;
+      color: var(--pixel-green);
+      text-shadow: 
+        4px 4px 0 var(--pixel-red),
+        -2px -2px 0 var(--pixel-blue);
+      letter-spacing: 0.1em;
+      line-height: 1.5;
+    }
+
+    .subtitle {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 0.6em;
+      color: var(--pixel-yellow);
+      margin-top: 15px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* 游戏区域 */
+    .game-board {
+      background: var(--card-bg);
+      border: 8px solid var(--pixel-green);
+      box-shadow: 
+        inset 0 0 20px rgba(0, 255, 65, 0.3),
+        0 0 20px rgba(0, 255, 65, 0.5);
+      padding: 30px 20px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .game-board::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      right: -8px;
+      bottom: -8px;
+      background: 
+        linear-gradient(90deg, var(--pixel-green) 50%, transparent 50%) 0 0 / 4px 4px,
+        linear-gradient(var(--pixel-green) 50%, transparent 50%) 0 0 / 4px 4px;
+      z-index: -1;
+      opacity: 0.3;
+    }
+
+    .battle-field {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .player-zone {
+      text-align: center;
+      flex: 1;
+    }
+
+    .player-label {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 0.8em;
+      color: var(--pixel-green);
+      margin-bottom: 15px;
+      text-shadow: 0 0 10px var(--pixel-green);
+    }
+
+    .player-zone.p2 .player-label {
+      color: var(--pixel-red);
+      text-shadow: 0 0 10px var(--pixel-red);
+    }
+
+    .hands-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .hand-pixel {
+      width: 80px;
+      height: 80px;
+      background: var(--pixel-green);
+      border: 4px solid #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 2em;
+      color: var(--dark-bg);
+      cursor: pointer;
+      transition: all 0.1s ease;
+      position: relative;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .p2 .hand-pixel {
+      background: var(--pixel-red);
+    }
+
+    .hand-pixel::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      right: -4px;
+      bottom: -4px;
+      background: inherit;
+      opacity: 0.5;
+      z-index: -1;
+      display: none;
+    }
+
+    .hand-pixel:hover::before {
+      display: block;
+      animation: pulse 0.5s infinite;
+    }
+
+    .hand-pixel.selected {
+      transform: scale(1.2);
+      box-shadow: 
+        0 0 20px var(--pixel-yellow),
+        0 0 40px var(--pixel-yellow);
+      background: var(--pixel-yellow);
+    }
+
+    .hand-pixel.eliminated {
+      opacity: 0.2;
+      cursor: not-allowed;
+      background: #333;
+      border-color: #666;
+      color: #666;
+    }
+
+    .hand-pixel.selectable {
+      animation: glow 1s infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 10px var(--pixel-green); }
+      50% { box-shadow: 0 0 30px var(--pixel-green), 0 0 50px var(--pixel-green); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .vs-text {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 1.5em;
+      color: var(--pixel-yellow);
+      text-shadow: 0 0 10px var(--pixel-yellow);
+      margin: 0 15px;
+      animation: vsBlink 2s infinite;
+    }
+
+    @keyframes vsBlink {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    /* 状态显示 */
+    .status-bar {
+      background: #000;
+      border: 4px solid var(--pixel-blue);
+      padding: 15px;
+      text-align: center;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 0.7em;
+      color: var(--pixel-blue);
+      text-shadow: 0 0 10px var(--pixel-blue);
+      margin-bottom: 20px;
+    }
+
+    .status-bar.ai-turn {
+      border-color: var(--pixel-red);
+      color: var(--pixel-red);
+      text-shadow: 0 0 10px var(--pixel-red);
+      animation: aiThinking 0.5s infinite;
+    }
+
+    @keyframes aiThinking {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* 说明 */
+    .instructions {
+      background: rgba(255, 255, 0, 0.1);
+      border-left: 6px solid var(--pixel-yellow);
+      padding: 15px;
+      margin-bottom: 20px;
+      font-size: 1.1em;
+      line-height: 1.8;
+      color: #ddd;
+    }
+
+    .instructions h3 {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 0.7em;
+      color: var(--pixel-yellow);
+      margin-bottom: 10px;
+    }
+
+    .instructions ul {
+      margin-left: 20px;
+    }
+
+    /* 控制按钮 */
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .pixel-btn {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 0.7em;
+      padding: 15px 25px;
+      background: var(--pixel-green);
+      color: var(--dark-bg);
+      border: 4px solid #fff;
+      cursor: pointer;
+      transition: all 0.1s ease;
+      text-transform: uppercase;
+      touch-action: manipulation;
+    }
+
+    .pixel-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 0 #0a0;
+    }
+
+    .pixel-btn:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .pixel-btn.secondary {
+      background: var(--pixel-red);
+    }
+
+    .pixel-btn.secondary:hover {
+      box-shadow: 0 4px 0 #a00;
+    }
+
+    /* 历史记录 */
+    .history-box {
+      background: #000;
+      border: 4px solid var(--pixel-purple);
+      padding: 15px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .history-title {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 0.7em;
+      color: var(--pixel-purple);
+      margin-bottom: 10px;
+    }
+
+    .history-entry {
+      font-size: 1em;
+      color: #ccc;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(179, 0, 255, 0.3);
+    }
+
+    .history-entry:last-child {
+      border-bottom: none;
+    }
+
+    .history-entry.elimination {
+      color: var(--pixel-red);
+      font-weight: bold;
+    }
+
+    .history-entry.win {
+      color: var(--pixel-green);
+      font-weight: bold;
+    }
+
+    /* 移动端优化 */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.5em;
+        text-shadow: 0 0 5px var(--pixel-green);
+      }
+
+      .subtitle {
+        font-size: 0.5em;
+      }
+
+      .game-board {
+        padding: 15px 10px;
+        border-width: 4px;
+      }
+
+      .hand-pixel {
+        width: 50px;
+        height: 50px;
+        font-size: 1.3em;
+        border-width: 3px;
+      }
+
+      .hands-container {
+        gap: 10px;
+      }
+
+      .player-label {
+        font-size: 0.6em;
+        margin-bottom: 10px;
+      }
+
+      .vs-text {
+        font-size: 1em;
+        margin: 0 8px;
+      }
+
+      .pixel-btn {
+        font-size: 0.5em;
+        padding: 10px 15px;
+        border-width: 3px;
+      }
+
+      .instructions {
+        font-size: 0.9em;
+        padding: 10px;
+        margin-bottom: 15px;
+      }
+
+      .instructions h3 {
+        font-size: 0.6em;
+      }
+
+      .status-bar {
+        font-size: 0.6em;
+        padding: 10px;
+        border-width: 3px;
+      }
+
+      .history-box {
+        max-height: 100px;
+        font-size: 0.9em;
+      }
+
+      .history-title {
+        font-size: 0.6em;
+      }
+
+      .container {
+        padding: 10px;
+      }
+
+      header {
+        margin-bottom: 15px;
+      }
+
+      .controls {
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+    }
+
+    /* 滚动条 */
+    ::-webkit-scrollbar {
+      width: 12px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--dark-bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--pixel-purple);
+      border: 2px solid var(--dark-bg);
+    }
+
+    /* 先手选择器 */
+    .turn-selector {
+      background: var(--card-bg);
+      border: 3px solid var(--pixel-yellow);
+      padding: 20px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .turn-label {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 0.8em;
+      color: var(--pixel-yellow);
+      margin-bottom: 15px;
+      letter-spacing: 0.1em;
+    }
+
+    .turn-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .turn-btn {
+      flex: 1;
+      max-width: 200px;
+      padding: 15px 20px;
+      background: var(--dark-bg);
+      border: 3px solid var(--pixel-green);
+      color: var(--pixel-green);
+      font-family: 'Press Start 2P', cursive;
+      font-size: 0.7em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .turn-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px var(--pixel-green);
+    }
+
+    .turn-btn.active {
+      background: var(--pixel-green);
+      color: var(--dark-bg);
+      box-shadow: 0 0 30px var(--pixel-green);
+    }
+
+    .turn-icon {
+      font-size: 1.5em;
+    }
+
+    .turn-text {
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>FINGER BATTLE</h1>
+      <div class="subtitle">MINIMAX AI ENGINE</div>
+    </header>
+
+    <div class="instructions">
+      <h3>HOW TO PLAY</h3>
+      <ul>
+        <li>• 双手初始为 1</li>
+        <li>• 点击你的手，再点击目标（对手的手或自己的另一只手）</li>
+        <li>• <strong>你的手</strong>变为两数之和的个位数</li>
+        <li>• 变成 0 的手被消灭</li>
+        <li>• <strong>先消灭自己的双手者获胜！</strong></li>
+      </ul>
+    </div>
+
+    <div class="status-bar" id="status">YOUR TURN - SELECT YOUR HAND</div>
+
+    <div class="game-board">
+      <div class="battle-field">
+        <div class="player-zone p1">
+          <div class="player-label">PLAYER 1</div>
+          <div class="hands-container">
+            <div class="hand-pixel selectable" id="p1-left" onclick="selectHand('p1', 'left')">1</div>
+            <div class="hand-pixel selectable" id="p1-right" onclick="selectHand('p1', 'right')">1</div>
+          </div>
+        </div>
+
+        <div class="vs-text">VS</div>
+
+        <div class="player-zone p2">
+          <div class="player-label">AI</div>
+          <div class="hands-container">
+            <div class="hand-pixel" id="p2-left" onclick="selectHand('p2', 'left')">1</div>
+            <div class="hand-pixel" id="p2-right" onclick="selectHand('p2', 'right')">1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="pixel-btn" onclick="resetGame()">NEW GAME</button>
+      <button class="pixel-btn secondary" onclick="toggleAI()">
+        <span id="ai-toggle">AI: ON</span>
+      </button>
+    </div>
+
+    <!-- 先手选择器 -->
+    <div class="turn-selector">
+      <div class="turn-label">WHO GOES FIRST?</div>
+      <div class="turn-toggle">
+        <button class="turn-btn active" id="playerFirstBtn" onclick="setFirstPlayer('p1')">
+          <span class="turn-icon">👤</span>
+          <span class="turn-text">PLAYER</span>
+        </button>
+        <button class="turn-btn" id="aiFirstBtn" onclick="setFirstPlayer('p2')">
+          <span class="turn-icon">🤖</span>
+          <span class="turn-text">AI</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="history-box">
+      <div class="history-title">BATTLE LOG</div>
+      <div id="history-list"></div>
+    </div>
+  </div>
+
+  <script src="finger-ai.js"></script>
+  <script>
+    // 使用 Web Worker 运行 AI（避免阻塞主线程）
+    let aiWorker = null;
+    let aiWorkerReady = false;
+    
+    try {
+      aiWorker = new Worker('ai-worker.v2.js');
+      aiWorker.onmessage = function(e) {
+        const { type, data } = e.data;
+        if (type === 'ready') {
+          aiWorkerReady = true;
+          console.log('AI Worker ready');
+        } else if (type === 'moveResult') {
+          console.log();
+          if (data.move) {
+            executeAttack(data.move.attacker, data.move.defender);
+            document.getElementById('status').classList.remove('ai-turn');
+          } else {
+            console.log('AI not ready, using fallback');
+            if (!aiFallback) aiFallback = new FingerGameAI();
+            const bestMove = aiFallback.getBestMove(gameState);
+            if (bestMove) {
+              executeAttack(bestMove.attacker, bestMove.defender);
+              document.getElementById('status').classList.remove('ai-turn');
+            }
+          }
+        }
+        }
+      aiWorker.onerror = function(e) {
+        console.error('AI Worker error:', e);
+        aiWorkerReady = false;
+      };
+      // 发送初始化消息
+      aiWorker.postMessage({ type: 'init' });
+    } catch (e) {
+      console.warn('Web Worker not supported, using fallback');
+      aiWorkerReady = false;
+    }
+    
+    // Fallback: 直接在主线程运行（可能卡顿）
+    let aiFallback = null;
+    
+    let gameState = {
+      p1: { left: 1, right: 1 },
+      p2: { left: 1, right: 1 },
+      currentPlayer: 'p1',
+      selectedHand: null,
+      phase: 'select-own',
+      aiEnabled: true,
+      aiFirst: false, // AI 是否先手
+      history: []
+    };
+
+    // 设置谁先手
+    function setFirstPlayer(player) {
+      gameState.aiFirst = (player === 'p2');
+      
+      const playerBtn = document.getElementById('playerFirstBtn');
+      const aiBtn = document.getElementById('aiFirstBtn');
+      
+      if (player === 'p1') {
+        playerBtn.classList.add('active');
+        aiBtn.classList.remove('active');
+      } else if (aiWorker) {
+        playerBtn.classList.remove('active');
+        aiBtn.classList.add('active');
+      }
+      
+      // 重置游戏
+      resetGame();
+    }
+
+    function selectHand(player, hand) {
+      const state = gameState;
+
+      if (isGameOver()) return;
+      if (state.currentPlayer === 'p2' && state.aiEnabled) return;
+
+      if (state.phase === 'select-own') {
+        // 选择自己的手
+        if (player !== state.currentPlayer) return;
+        if (state[player][hand] === 0) return;
+
+        state.selectedHand = { player, hand };
+        state.phase = 'select-opponent';
+        updateStatus(`${player === 'p1' ? 'PLAYER 1' : 'AI'} SELECTED ${hand.toUpperCase()} HAND (${state[player][hand]}) - NOW SELECT TARGET (or click same hand to cancel)`);
+        updateDisplay();
+      } else if (state.phase === 'select-opponent') {
+        // 检查是否点击了同一只手（取消选择）
+        if (player === state.selectedHand.player && hand === state.selectedHand.hand) {
+          // 取消选择
+          state.selectedHand = null;
+          state.phase = 'select-own';
+          updateStatus(`${state.currentPlayer === 'p1' ? 'YOUR' : 'AI'} TURN - SELECT YOUR HAND`);
+          updateDisplay();
+          return;
+        }
+        
+        // 可以选择对手的手，也可以选择自己的另一只手（分手）
+        if (state[player][hand] === 0) return;
+        
+        // 检查是否选择了自己的另一只手
+        if (player === state.selectedHand.player && hand !== state.selectedHand.hand) {
+          // 分手：用自己的左手碰右手
+          executeAttack(state.selectedHand, { player, hand });
+        } else if (player !== state.selectedHand.player) {
+          // 攻击对手
+          executeAttack(state.selectedHand, { player, hand });
+        }
+        // 如果选择了同一只手，已经处理（取消选择）
+      }
+    }
+
+    function executeAttack(attacker, defender) {
+      const state = gameState;
+      const attackValue = state[attacker.player][attacker.hand];
+      const defendValue = state[defender.player][defender.hand];
+      const newValue = (attackValue + defendValue) % 10;
+
+      // 修正：攻击者的手变化（不是防御者）
+      state[attacker.player][attacker.hand] = newValue;
+
+      // 判断是否是分手操作
+      const isSplitMove = attacker.player === defender.player;
+      const moveDesc = isSplitMove ? 
+        `${state.currentPlayer === 'p1' ? 'P1' : 'AI'} SPLIT: ${attacker.hand.toUpperCase()}(${attackValue}) → ${defender.hand.toUpperCase()}(${defendValue}) = ${newValue}` :
+        `${state.currentPlayer === 'p1' ? 'P1' : 'AI'} ${attacker.hand.toUpperCase()}(${attackValue}) → ${defender.player === 'p1' ? 'P1' : 'AI'} ${defender.hand.toUpperCase()}(${defendValue}) = ${newValue}`;
+      
+      state.history.push(moveDesc);
+
+      // 修正：攻击者的手变成0，所以是攻击者的手被消灭
+      if (newValue === 0) {
+        state.history.push(`💥 ${attacker.player === 'p1' ? 'P1' : 'AI'} ${attacker.hand.toUpperCase()} HAND ELIMINATED!`);
+      }
+
+      state.currentPlayer = state.currentPlayer === 'p1' ? 'p2' : 'p1';
+      state.selectedHand = null;
+      state.phase = 'select-own';
+
+      updateDisplay();
+      updateHistory();
+
+      if (isGameOver()) {
+        const winner = checkWinner();
+        state.history.push(`🏆 ${winner} WINS!`);
+        updateHistory();
+        updateStatus(`GAME OVER - ${winner} WINS!`);
+      } else if (aiWorker) {
+        updateStatus(`${state.currentPlayer === 'p1' ? 'YOUR' : 'AI'} TURN - SELECT YOUR HAND`);
+
+        if (state.currentPlayer === 'p2' && state.aiEnabled) {
+          setTimeout(aiMove, 800);
+        }
+      }
+    }
+
+    function aiMove() {
+      const state = gameState;
+      updateStatus('AI THINKING...');
+      document.getElementById('status').classList.add('ai-turn');
+
+      if (aiWorker && aiWorkerReady) {
+        aiWorker.postMessage({
+          type: 'getBestMove',
+          data: { state: state }
+        });
+      } else if (aiWorker && !aiWorkerReady) {
+        updateStatus('AI INITIALIZING... Please wait');
+        setTimeout(() => aiMove(), 500);
+      } else {
+        setTimeout(() => {
+          if (!aiFallback) aiFallback = new FingerGameAI();
+          const bestMove = aiFallback.getBestMove(state);
+          if (bestMove) {
+            executeAttack(bestMove.attacker, bestMove.defender);
+            document.getElementById('status').classList.remove('ai-turn');
+          }
+        }, 100);
+      }
+    }
+
+    function isGameOver() {
+      const state = gameState;
+      const p1Alive = state.p1.left > 0 || state.p1.right > 0;
+      const p2Alive = state.p2.left > 0 || state.p2.right > 0;
+      return !p1Alive || !p2Alive;
+    }
+
+    function checkWinner() {
+      const state = gameState;
+      const p1Alive = state.p1.left > 0 || state.p1.right > 0;
+      const p2Alive = state.p2.left > 0 || state.p2.right > 0;
+
+      // 先消灭自己的双手者获胜
+      if (!p1Alive) return 'PLAYER 1'; // Player 1消灭了自己的双手
+      if (!p2Alive) return 'AI'; // AI消灭了自己的双手
+      return 'DRAW';
+    }
+
+    function updateDisplay() {
+      const state = gameState;
+
+      for (const player of ['p1', 'p2']) {
+        for (const hand of ['left', 'right']) {
+          const element = document.getElementById(`${player}-${hand}`);
+          const value = state[player][hand];
+
+          element.textContent = value;
+          element.classList.remove('selected', 'eliminated', 'selectable');
+
+          if (value === 0) {
+            element.classList.add('eliminated');
+          }
+        }
+      }
+
+      if (state.selectedHand) {
+        const selectedElement = document.getElementById(`${state.selectedHand.player}-${state.selectedHand.hand}`);
+        selectedElement.classList.add('selected');
+      }
+
+      // 在选择目标阶段，高亮可选择的手
+      if (state.phase === 'select-own' && !isGameOver()) {
+        for (const hand of ['left', 'right']) {
+          if (state[state.currentPlayer][hand] > 0) {
+            const element = document.getElementById(`${state.currentPlayer}-${hand}`);
+            element.classList.add('selectable');
+          }
+        }
+      } else if (state.phase === 'select-opponent') {
+        // 可以选择对手的手，也可以选择自己的另一只手（分手）
+        const opponent = state.currentPlayer === 'p1' ? 'p2' : 'p1';
+        
+        // 高亮对手的手
+        for (const hand of ['left', 'right']) {
+          if (state[opponent][hand] > 0) {
+            const element = document.getElementById(`${opponent}-${hand}`);
+            element.classList.add('selectable');
+          }
+        }
+        
+        // 高亮自己的另一只手（分手）
+        for (const hand of ['left', 'right']) {
+          if (hand !== state.selectedHand.hand && state[state.currentPlayer][hand] > 0) {
+            const element = document.getElementById(`${state.currentPlayer}-${hand}`);
+            element.classList.add('selectable');
+          }
+        }
+      }
+    }
+
+    function updateStatus(message) {
+      document.getElementById('status').textContent = message;
+    }
+
+    function updateHistory() {
+      const historyList = document.getElementById('history-list');
+      historyList.innerHTML = '';
+
+      for (const entry of gameState.history) {
+        const item = document.createElement('div');
+        item.className = 'history-entry';
+        if (entry.includes('💥')) item.classList.add('elimination');
+        if (entry.includes('🏆')) item.classList.add('win');
+        item.textContent = entry;
+        historyList.appendChild(item);
+      }
+
+      historyList.scrollTop = historyList.scrollHeight;
+    }
+
+    function resetGame() {
+      gameState = {
+        p1: { left: 1, right: 1 },
+        p2: { left: 1, right: 1 },
+        currentPlayer: gameState.aiFirst ? 'p2' : 'p1',
+        selectedHand: null,
+        phase: 'select-own',
+        aiEnabled: gameState.aiEnabled,
+        aiFirst: gameState.aiFirst,
+        history: []
+      };
+
+      updateDisplay();
+      updateHistory();
+      
+      if (gameState.aiFirst && gameState.aiEnabled) {
+        updateStatus('AI GOES FIRST - AI THINKING...');
+        document.getElementById('status').classList.add('ai-turn');
+        setTimeout(() => aiMove(), 500);
+      } else if (aiWorker) {
+        updateStatus('YOUR TURN - SELECT YOUR HAND');
+      }
+      
+      document.getElementById('status').classList.remove('ai-turn');
+    }
+
+    function toggleAI() {
+      gameState.aiEnabled = !gameState.aiEnabled;
+      const toggleBtn = document.getElementById('ai-toggle');
+      toggleBtn.textContent = gameState.aiEnabled ? 'AI: ON' : 'AI: OFF';
+
+      if (!gameState.aiEnabled) {
+        updateStatus('2 PLAYER MODE - YOUR TURN');
+      } else if (aiWorker) {
+        updateStatus('YOUR TURN - SELECT YOUR HAND');
+      }
+    }
+
+    // 初始化
+    updateDisplay();
+  </script>
+</body>
+</html>

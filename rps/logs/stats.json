@@ -1,0 +1,38 @@
+{
+    "total": 145,
+    "playerWins": 72,
+    "aiWins": 34,
+    "ties": 39,
+    "playerMoves": {
+        "R": 34,
+        "P": 59,
+        "S": 52
+    },
+    "aiMoves": {
+        "R": 72,
+        "P": 45,
+        "S": 28
+    },
+    "winStreak": 0,
+    "loseStreak": 0,
+    "maxWinStreak": 12,
+    "maxLoseStreak": 2,
+    "agents": {
+        "frequency": 45,
+        "antiRepeat": 40,
+        "pattern": 55,
+        "random": 5
+    },
+    "hourlyStats": {
+        "2026-05-22 15": {
+            "total": 135,
+            "playerWins": 66,
+            "aiWins": 32
+        },
+        "2026-05-22 16": {
+            "total": 10,
+            "playerWins": 6,
+            "aiWins": 2
+        }
+    }
+}

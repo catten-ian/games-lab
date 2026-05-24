@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>RPS Arena - Neon Battle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon-cyan: #00fff9;
+      --neon-magenta: #ff00ff;
+      --neon-yellow: #ffff00;
+      --dark-bg: #0a0a0f;
+      --dark-card: #1a1a2e;
+      --grid-color: rgba(0, 255, 249, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Space Mono', monospace;
+      background: var(--dark-bg);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* 扫描线效果 */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.15),
+        rgba(0, 0, 0, 0.15) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+      pointer-events: none;
+      z-index: 1000;
+      animation: scanline 8s linear infinite;
+    }
+
+    @keyframes scanline {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(10px); }
+    }
+
+    /* 网格背景 */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* 标题 */
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      animation: glitch 2s infinite;
+    }
+
+    @keyframes glitch {
+      0%, 90%, 100% { transform: translate(0); }
+      92% { transform: translate(-2px, 2px); }
+      94% { transform: translate(2px, -2px); }
+      96% { transform: translate(-2px, -2px); }
+      98% { transform: translate(2px, 2px); }
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3em;
+      font-weight: 900;
+      color: var(--neon-cyan);
+      text-shadow: 
+        0 0 10px var(--neon-cyan),
+        0 0 20px var(--neon-cyan),
+        0 0 40px var(--neon-cyan),
+        0 0 80px var(--neon-cyan);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      font-family: 'Space Mono', monospace;
+      color: var(--neon-magenta);
+      font-size: 0.9em;
+      margin-top: 10px;
+      text-shadow: 0 0 10px var(--neon-magenta);
+      letter-spacing: 0.2em;
+    }
+
+    /* 统计面板 */
+    .stats-panel {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .stat-box {
+      background: var(--dark-card);
+      border: 2px solid var(--neon-cyan);
+      border-radius: 0;
+      padding: 20px 10px;
+      text-align: center;
+      position: relative;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      transition: all 0.3s ease;
+    }
+
+    .stat-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--neon-cyan) 0%, transparent 50%);
+      opacity: 0.1;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px var(--neon-cyan);
+    }
+
+    .stat-value {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2em;
+      font-weight: 900;
+      color: var(--neon-yellow);
+      text-shadow: 0 0 10px var(--neon-yellow);
+    }
+
+    .stat-label {
+      font-size: 0.7em;
+      color: var(--neon-cyan);
+      margin-top: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* 战斗区域 */
+    .battle-arena {
+      background: var(--dark-card);
+      border: 3px solid var(--neon-magenta);
+      padding: 30px;
+      margin-bottom: 30px;
+      position: relative;
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    }
+
+    .battle-arena::before {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: -3px;
+      right: -3px;
+      bottom: -3px;
+      background: linear-gradient(45deg, var(--neon-cyan), var(--neon-magenta), var(--neon-yellow));
+      z-index: -1;
+      filter: blur(20px);
+      opacity: 0.3;
+    }
+
+    .battle-zone {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .fighter {
+      text-align: center;
+      flex: 1;
+    }
+
+    .fighter-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2em;
+      color: var(--neon-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 15px;
+    }
+
+    .fighter-choice {
+      font-size: 5em;
+      min-height: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      filter: drop-shadow(0 0 20px var(--neon-cyan));
+      transition: all 0.3s ease;
+    }
+
+    .fighter-choice.thinking {
+      animation: pulse 1s infinite;
+    }
+
+    .vs-divider {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2em;
+      font-weight: 900;
+      color: var(--neon-magenta);
+      text-shadow: 
+        0 0 10px var(--neon-magenta),
+        0 0 20px var(--neon-magenta);
+      margin: 0 20px;
+      animation: vsPulse 2s infinite;
+    }
+
+    @keyframes vsPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    /* 结果显示 */
+    .result-display {
+      text-align: center;
+      padding: 15px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.3em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: 2px solid;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+
+    .result-display.win {
+      color: var(--neon-cyan);
+      border-color: var(--neon-cyan);
+      background: rgba(0, 255, 249, 0.1);
+      text-shadow: 0 0 10px var(--neon-cyan);
+    }
+
+    .result-display.lose {
+      color: var(--neon-magenta);
+      border-color: var(--neon-magenta);
+      background: rgba(255, 0, 255, 0.1);
+      text-shadow: 0 0 10px var(--neon-magenta);
+    }
+
+    .result-display.tie {
+      color: var(--neon-yellow);
+      border-color: var(--neon-yellow);
+      background: rgba(255, 255, 0, 0.1);
+      text-shadow: 0 0 10px var(--neon-yellow);
+    }
+
+    /* 选择按钮 */
+    .weapon-selector {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .weapon-btn {
+      width: 120px;
+      height: 120px;
+      border: 3px solid var(--neon-cyan);
+      background: var(--dark-card);
+      font-size: 3em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+      touch-action: manipulation;
+    }
+
+    .weapon-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .weapon-btn:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 
+        0 0 20px var(--neon-cyan),
+        0 0 40px var(--neon-cyan);
+    }
+
+    .weapon-btn:hover::before {
+      opacity: 0.2;
+    }
+
+    .weapon-btn:active {
+      transform: translateY(-5px) scale(1.02);
+    }
+
+    .weapon-btn.rock { border-color: var(--neon-cyan); }
+    .weapon-btn.paper { border-color: var(--neon-magenta); }
+    .weapon-btn.scissors { border-color: var(--neon-yellow); }
+
+    /* 历史记录 */
+    .history-panel {
+      background: var(--dark-card);
+      border: 2px solid var(--neon-cyan);
+      padding: 20px;
+      margin-bottom: 20px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .history-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1em;
+      color: var(--neon-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 15px;
+    }
+
+    .history-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .history-item {
+      padding: 8px 15px;
+      background: rgba(0, 255, 249, 0.1);
+      border-left: 3px solid var(--neon-cyan);
+      font-size: 0.9em;
+      color: #fff;
+    }
+
+    .history-item.win { border-color: var(--neon-cyan); background: rgba(0, 255, 249, 0.1); }
+    .history-item.lose { border-color: var(--neon-magenta); background: rgba(255, 0, 255, 0.1); }
+    .history-item.tie { border-color: var(--neon-yellow); background: rgba(255, 255, 0, 0.1); }
+
+    /* 出招顺序选择器 */
+    .turn-selector {
+      background: var(--dark-card);
+      border: 2px solid var(--neon-yellow);
+      padding: 20px;
+      margin-bottom: 30px;
+      text-align: center;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+
+    .turn-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9em;
+      color: var(--neon-yellow);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 15px;
+    }
+
+    .turn-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .turn-btn {
+      flex: 1;
+      max-width: 200px;
+      padding: 15px 20px;
+      background: var(--dark-bg);
+      border: 2px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      touch-action: manipulation;
+    }
+
+    .turn-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px var(--neon-cyan);
+    }
+
+    .turn-btn.active {
+      background: var(--neon-cyan);
+      color: var(--dark-bg);
+      box-shadow: 0 0 30px var(--neon-cyan);
+    }
+
+    .turn-icon {
+      font-size: 1.5em;
+    }
+
+    .turn-text {
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* 控制按钮 */
+    .control-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 15px 40px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1em;
+      font-weight: 700;
+      color: var(--dark-bg);
+      background: var(--neon-cyan);
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      transition: all 0.3s ease;
+      touch-action: manipulation;
+    }
+
+    .control-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px var(--neon-cyan);
+    }
+
+    /* AI 信息 */
+    .ai-info {
+      background: var(--dark-card);
+      border: 2px solid var(--neon-magenta);
+      padding: 15px;
+      font-size: 0.85em;
+      color: #ccc;
+      line-height: 1.6;
+    }
+
+    .ai-info strong {
+      color: var(--neon-magenta);
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .ai-strategy {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 0, 255, 0.3);
+      font-size: 0.8em;
+      color: var(--neon-cyan);
+    }
+
+    /* 动画 */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.95); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .bounce {
+      animation: bounce 0.5s ease;
+    }
+
+    /* 移动端优化 */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2em;
+      }
+
+      .stats-panel {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .stat-value {
+        font-size: 1.5em;
+      }
+
+      .weapon-btn {
+        width: 90px;
+        height: 90px;
+        font-size: 2.5em;
+      }
+
+      .fighter-choice {
+        font-size: 4em;
+      }
+
+      .vs-divider {
+        font-size: 1.5em;
+      }
+    }
+
+    /* 滚动条样式 */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--dark-bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--neon-cyan);
+      border-radius: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>RPS Arena</h1>
+      <div class="subtitle">Kaggle Champion AI</div>
+    </header>
+
+    <div class="stats-panel">
+      <div class="stat-box">
+        <div class="stat-value" id="wins">0</div>
+        <div class="stat-label">Wins</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="losses">0</div>
+        <div class="stat-label">Losses</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="ties">0</div>
+        <div class="stat-label">Ties</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="winRate">0%</div>
+        <div class="stat-label">Win Rate</div>
+      </div>
+    </div>
+
+    <div class="battle-arena">
+      <div class="battle-zone">
+        <div class="fighter">
+          <div class="fighter-name">Player</div>
+          <div class="fighter-choice" id="playerChoice">
+            <span class="choice-emoji">❓</span>
+            <img class="choice-img" src="" alt="" style="display:none;width:80px;height:80px;">
+          </div>
+        </div>
+        <div class="vs-divider">VS</div>
+        <div class="fighter">
+          <div class="fighter-name">AI</div>
+          <div class="fighter-choice" id="aiChoice">
+            <span class="choice-emoji">❓</span>
+            <img class="choice-img" src="" alt="" style="display:none;width:80px;height:80px;">
+          </div>
+        </div>
+      </div>
+      <div class="result-display" id="result">Choose Your Weapon</div>
+    </div>
+
+    <!-- AI先手/后手选择器 -->
+    <div class="turn-selector">
+      <div class="turn-label">出招顺序</div>
+      <div class="turn-toggle">
+        <button class="turn-btn active" id="playerFirstBtn" onclick="setTurnOrder('player')">
+          <span class="turn-icon">👤</span>
+          <span class="turn-text">玩家先手</span>
+        </button>
+        <button class="turn-btn" id="aiFirstBtn" onclick="setTurnOrder('ai')">
+          <span class="turn-icon">🤖</span>
+          <span class="turn-text">AI先手</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="weapon-selector">
+      <button class="weapon-btn rock" onclick="play('R')">
+        <span class="weapon-emoji">🪨</span>
+        <img class="weapon-img" src="images/rock.svg" alt="Rock" style="display:none;width:60px;height:60px;">
+      </button>
+      <button class="weapon-btn paper" onclick="play('P')">
+        <span class="weapon-emoji">📄</span>
+        <img class="weapon-img" src="images/paper.svg" alt="Paper" style="display:none;width:60px;height:60px;">
+      </button>
+      <button class="weapon-btn scissors" onclick="play('S')">
+        <span class="weapon-emoji">✂️</span>
+        <img class="weapon-img" src="images/scissors.svg" alt="Scissors" style="display:none;width:60px;height:60px;">
+      </button>
+    </div>
+
+    <div class="history-panel">
+      <div class="history-title">Battle Log</div>
+      <div class="history-grid" id="historyList"></div>
+    </div>
+
+    <button class="control-btn" onclick="resetGame()">Reset Game</button>
+
+    <div class="ai-info">
+      <strong>AI Engine:</strong> Multi-Armed Bandit with Dirichlet Distribution. Combines frequency analysis, Markov chains, pattern recognition, and adaptive meta-strategies.
+      <div class="ai-strategy" id="aiStrategy">Status: Initializing neural networks...</div>
+    </div>
+  </div>
+
+  <script src="kaggle-champion.js"></script>
+  <script>
+    const ai = new KaggleChampion();
+    const emojis = { R: '🪨', P: '📄', S: '✂️' };
+    const names = { R: 'Rock', P: 'Paper', S: 'Scissors' };
+    const images = { R: 'images/rock.svg', P: 'images/paper.svg', S: 'images/scissors.svg', '?': 'images/question.svg' };
+
+    // 出招顺序：'player' = 玩家先手，'ai' = AI先手
+    let turnOrder = 'player';
+    let aiFirstMove = null; // AI先手时存储AI的出招
+    let waitingForPlayer = false; // 是否在等待玩家出招（AI先手模式）
+
+    // 检测 emoji 支持
+    function supportsEmoji(emoji) {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.fillText(emoji, 0, 10);
+      return ctx.getImageData(0, 0, 10, 10).data.some(v => v > 0);
+    }
+
+    // 是否使用 emoji
+    let useEmoji = true;
+
+    // 初始化时检测并应用 fallback
+    document.addEventListener('DOMContentLoaded', () => {
+      // 检测石头 emoji 支持（作为代表）
+      useEmoji = supportsEmoji('🪨');
+
+      // 更新选择按钮
+      const btns = document.querySelectorAll('.weapon-btn');
+      ['R', 'P', 'S'].forEach((move, i) => {
+        if (!useEmoji) {
+          btns[i].querySelector('.weapon-emoji').style.display = 'none';
+          btns[i].querySelector('.weapon-img').style.display = 'block';
+        }
+      });
+
+      // 更新对战区初始状态
+      if (!useEmoji) {
+        const playerChoice = document.getElementById('playerChoice');
+        const aiChoice = document.getElementById('aiChoice');
+        
+        // Player 显示问号
+        playerChoice.querySelector('.choice-emoji').style.display = 'none';
+        const playerImg = playerChoice.querySelector('.choice-img');
+        playerImg.src = images['?'];
+        playerImg.alt = 'Unknown';
+        playerImg.style.display = 'block';
+        
+        // AI 显示问号
+        aiChoice.querySelector('.choice-emoji').style.display = 'none';
+        const aiImg = aiChoice.querySelector('.choice-img');
+        aiImg.src = images['?'];
+        aiImg.alt = 'Unknown';
+        aiImg.style.display = 'block';
+      }
+    });
+
+    // 更新对战区显示
+    function updateFighterChoice(element, move) {
+      const emojiEl = element.querySelector('.choice-emoji');
+      const imgEl = element.querySelector('.choice-img');
+
+      if (useEmoji) {
+        emojiEl.textContent = emojis[move] || '❓';
+        emojiEl.style.display = 'block';
+        imgEl.style.display = 'none';
+      } else {
+        emojiEl.style.display = 'none';
+        imgEl.src = images[move] || '';
+        imgEl.alt = names[move] || '';
+        imgEl.style.display = 'block';
+      }
+    }
+
+    // 重置对战区显示
+    function resetFighterChoice(element) {
+      const emojiEl = element.querySelector('.choice-emoji');
+      const imgEl = element.querySelector('.choice-img');
+
+      if (useEmoji) {
+        emojiEl.textContent = '❓';
+        emojiEl.style.display = 'block';
+        imgEl.style.display = 'none';
+      } else {
+        emojiEl.style.display = 'none';
+        imgEl.src = images['?'];
+        imgEl.alt = 'Unknown';
+        imgEl.style.display = 'block';
+      }
+    }
+
+    // 设置出招顺序
+    function setTurnOrder(order) {
+      turnOrder = order;
+      const playerBtn = document.getElementById('playerFirstBtn');
+      const aiBtn = document.getElementById('aiFirstBtn');
+
+      if (order === 'player') {
+        playerBtn.classList.add('active');
+        aiBtn.classList.remove('active');
+      } else {
+        playerBtn.classList.remove('active');
+        aiBtn.classList.add('active');
+      }
+
+      // 重置游戏状态
+      resetRound();
+    }
+
+    // 重置回合（不清空历史）
+    function resetRound() {
+      aiFirstMove = null;
+      waitingForPlayer = false;
+      resetFighterChoice(document.getElementById('playerChoice'));
+      resetFighterChoice(document.getElementById('aiChoice'));
+      document.getElementById('result').textContent = turnOrder === 'player' ? 'Choose Your Weapon' : 'AI is choosing...';
+      document.getElementById('result').className = 'result-display';
+
+      // 如果是AI先手，自动触发AI出招
+      if (turnOrder === 'ai') {
+        setTimeout(() => aiMakeFirstMove(), 300);
+      }
+    }
+
+    // AI先手出招
+    function aiMakeFirstMove() {
+      const aiChoice = document.getElementById('aiChoice');
+      const emojiEl = aiChoice.querySelector('.choice-emoji');
+      emojiEl.textContent = '🤖';
+      aiChoice.classList.add('thinking');
+
+      setTimeout(() => {
+        aiFirstMove = ai.getMove();
+        updateFighterChoice(aiChoice, aiFirstMove);
+        aiChoice.classList.remove('thinking');
+        aiChoice.classList.add('bounce');
+
+        waitingForPlayer = true;
+        document.getElementById('result').textContent = 'Your Turn! Choose Your Weapon';
+
+        setTimeout(() => {
+          aiChoice.classList.remove('bounce');
+        }, 500);
+      }, 500);
+    }
+
+    function play(playerMove) {
+      const playerChoice = document.getElementById('playerChoice');
+      const aiChoice = document.getElementById('aiChoice');
+
+      // AI先手模式
+      if (turnOrder === 'ai') {
+        if (!waitingForPlayer) return; // AI还没出招，忽略玩家点击
+
+        updateFighterChoice(playerChoice, playerMove);
+        playerChoice.classList.add('bounce');
+
+        const aiMove = aiFirstMove;
+        ai.update(playerMove, aiMove);
+
+        const result = ai.getResult(playerMove, aiMove);
+        showResult(result, playerMove, aiMove);
+        updateStats();
+        addToHistory(playerMove, aiMove, result);
+        updateAIStrategy();
+
+        setTimeout(() => {
+          playerChoice.classList.remove('bounce');
+          // 自动开始下一回合
+          setTimeout(() => resetRound(), 1000);
+        }, 500);
+
+        return;
+      }
+
+      // 玩家先手模式（原有逻辑）
+      const aiMove = ai.getMove();
+
+      updateFighterChoice(playerChoice, playerMove);
+      playerChoice.classList.add('bounce');
+
+      const emojiEl = aiChoice.querySelector('.choice-emoji');
+      emojiEl.textContent = '🤖';
+      aiChoice.classList.add('thinking');
+
+      setTimeout(() => {
+        updateFighterChoice(aiChoice, aiMove);
+        aiChoice.classList.remove('thinking');
+        aiChoice.classList.add('bounce');
+
+        ai.update(playerMove, aiMove);
+
+        const result = ai.getResult(playerMove, aiMove); // 用户对AI的结果
+        showResult(result, playerMove, aiMove);
+        updateStats();
+        addToHistory(playerMove, aiMove, result);
+        updateAIStrategy();
+
+        setTimeout(() => {
+          playerChoice.classList.remove('bounce');
+          aiChoice.classList.remove('bounce');
+        }, 500);
+      }, 500);
+    }
+
+    function showResult(result, playerMove, aiMove) {
+      const resultDiv = document.getElementById('result');
+      resultDiv.className = 'result-display ' + result;
+
+      if (result === 'win') {
+        resultDiv.textContent = `Victory! ${names[playerMove]} defeats ${names[aiMove]}`;
+      } else if (result === 'lose') {
+        resultDiv.textContent = `Defeat! ${names[aiMove]} defeats ${names[playerMove]}`;
+      } else {
+        resultDiv.textContent = `Draw! Both chose ${names[playerMove]}`;
+      }
+    }
+
+    function updateStats() {
+      const stats = ai.getStats();
+      document.getElementById('wins').textContent = stats.wins;
+      document.getElementById('losses').textContent = stats.losses;
+      document.getElementById('ties').textContent = stats.ties;
+      // 修正：胜率排除平局
+      const totalGames = stats.wins + stats.losses;
+      const winRate = totalGames > 0 ? Math.round((stats.wins / totalGames) * 100) : 0;
+      document.getElementById('winRate').textContent = winRate + '%';
+    }
+
+    function addToHistory(playerMove, aiMove, result) {
+      const historyList = document.getElementById('historyList');
+      const item = document.createElement('div');
+      item.className = 'history-item ' + result;
+      item.textContent = `${emojis[playerMove]} vs ${emojis[aiMove]}`;
+      historyList.insertBefore(item, historyList.firstChild);
+    }
+
+    function updateAIStrategy() {
+      const stats = ai.getStats();
+      const strategyDiv = document.getElementById('aiStrategy');
+      strategyDiv.textContent = `Active: ${stats.currentAgent} | Top: ${stats.topAgents.map(a => `${a.name}(${a.winRate}%)`).join(', ')}`;
+    }
+
+    function resetGame() {
+      ai.history = [];
+      ai.myHistory = [];
+      ai.wins = 0;
+      ai.losses = 0;
+      ai.ties = 0;
+      ai.mab.init();
+      
+      for (const name in ai.performance) {
+        ai.performance[name] = { wins: 0, losses: 0, total: 0, lastResults: [] };
+      }
+
+      aiFirstMove = null;
+      waitingForPlayer = false;
+      resetFighterChoice(document.getElementById('playerChoice'));
+      resetFighterChoice(document.getElementById('aiChoice'));
+      document.getElementById('result').textContent = turnOrder === 'player' ? 'Choose Your Weapon' : 'AI is choosing...';
+      document.getElementById('result').className = 'result-display';
+      document.getElementById('historyList').innerHTML = '';
+      document.getElementById('aiStrategy').textContent = 'Status: Initializing neural networks...';
+
+      updateStats();
+
+      // 如果是AI先手，自动触发AI出招
+      if (turnOrder === 'ai') {
+        setTimeout(() => aiMakeFirstMove(), 300);
+      }
+    }
+  </script>
+</body>
+</html>
